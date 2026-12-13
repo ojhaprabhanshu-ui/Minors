@@ -867,3 +867,37 @@
  * Running on http://10.80.155.217:5001
 2026-12-13 11:07:51,874 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
 2026-12-13 11:08:22,529 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:08:22] "POST /api/interview/resume-analysis HTTP/1.1" 200 -
+2026-12-13 11:08:46,256 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:08:46] "POST /api/interview/resume-analysis HTTP/1.1" 200 -
+2026-12-13 11:09:35,136 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:09:35] "[35m[1mPOST /api/interview/resume-analysis HTTP/1.1[0m" 503 -
+2026-12-13 11:09:48,159 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:09:48] "POST /api/interview/resume-analysis HTTP/1.1" 200 -
+2026-12-13 11:09:58,165 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://10.80.155.217:5001
+2026-12-13 11:09:58,165 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-12-13 11:10:13,970 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:13] "GET /api/health/ai-services HTTP/1.1" 200 -
+2026-12-13 11:10:13,977 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:13] "OPTIONS /api/oa/start HTTP/1.1" 200 -
+2026-12-13 11:10:13,981 - oa.gemini_generator - INFO - [oa_gen_1797140413981] Starting OA question generation
+2026-12-13 11:10:13,981 - oa.gemini_generator - INFO - [oa_gen_1797140413981] API key configured, attempting AI generation with 3 retries per model
+2026-12-13 11:10:13,982 - oa.gemini_generator - INFO - [oa_gen_1797140413981] Attempting model meta-llama/llama-3.3-70b-instruct (attempt 1/3)
+2026-12-13 11:10:15,138 - oa.gemini_generator - WARNING - [oa_gen_1797140413981] Validation failed for meta-llama/llama-3.3-70b-instruct on attempt 1
+2026-12-13 11:10:15,138 - oa.gemini_generator - INFO - [oa_gen_1797140413981] Retrying meta-llama/llama-3.3-70b-instruct...
+2026-12-13 11:10:15,560 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:15] "GET /api/health/ai-services HTTP/1.1" 200 -
+2026-12-13 11:10:15,565 - oa.gemini_generator - INFO - [oa_gen_1797140415565] Starting OA question generation
+2026-12-13 11:10:15,565 - oa.gemini_generator - INFO - [oa_gen_1797140415565] API key configured, attempting AI generation with 3 retries per model
+2026-12-13 11:10:15,565 - oa.gemini_generator - INFO - [oa_gen_1797140415565] Attempting model meta-llama/llama-3.3-70b-instruct (attempt 1/3)
+2026-12-13 11:10:16,139 - oa.gemini_generator - INFO - [oa_gen_1797140413981] Attempting model meta-llama/llama-3.3-70b-instruct (attempt 2/3)
+2026-12-13 11:10:16,526 - oa.gemini_generator - WARNING - [oa_gen_1797140415565] Validation failed for meta-llama/llama-3.3-70b-instruct on attempt 1
+2026-12-13 11:10:16,526 - oa.gemini_generator - INFO - [oa_gen_1797140415565] Retrying meta-llama/llama-3.3-70b-instruct...
+2026-12-13 11:10:17,527 - oa.gemini_generator - INFO - [oa_gen_1797140415565] Attempting model meta-llama/llama-3.3-70b-instruct (attempt 2/3)
+2026-12-13 11:10:19,887 - oa.gemini_generator - INFO - [oa_gen_1797140415565] SUCCESS with meta-llama/llama-3.3-70b-instruct on attempt 2
+2026-12-13 11:10:19,888 - oa.gemini_generator - INFO - [oa_gen_1797140415565] Generated 3 questions successfully
+2026-12-13 11:10:19,890 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:19] "POST /api/oa/start HTTP/1.1" 200 -
+2026-12-13 11:10:38,011 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:38] "POST /api/oa/511c729d-abaf-4d0b-a9e0-562d39da3c38/start-timer HTTP/1.1" 200 -
+2026-12-13 11:10:43,703 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:43] "OPTIONS /api/oa/511c729d-abaf-4d0b-a9e0-562d39da3c38/integrity HTTP/1.1" 200 -
+2026-12-13 11:10:43,709 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:43] "POST /api/oa/511c729d-abaf-4d0b-a9e0-562d39da3c38/integrity HTTP/1.1" 200 -
+2026-12-13 11:10:44,236 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:44] "POST /api/oa/511c729d-abaf-4d0b-a9e0-562d39da3c38/finish HTTP/1.1" 200 -
+2026-12-13 11:10:45,424 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:10:45] "POST /api/oa/511c729d-abaf-4d0b-a9e0-562d39da3c38/finish HTTP/1.1" 200 -
+2026-12-13 11:11:09,508 - oa.gemini_generator - INFO - [oa_gen_1797140413981] SUCCESS with meta-llama/llama-3.3-70b-instruct on attempt 2
+2026-12-13 11:11:09,509 - oa.gemini_generator - INFO - [oa_gen_1797140413981] Generated 3 questions successfully
+2026-12-13 11:11:09,512 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:11:09] "POST /api/oa/start HTTP/1.1" 200 -

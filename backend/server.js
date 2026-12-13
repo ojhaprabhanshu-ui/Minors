@@ -84,6 +84,13 @@ Return a raw JSON array of objects with this structure:
   }
 });
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "success",
+    message: "Vireza Node.js Backend is running"
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`VIREZA Backend running on http://localhost:${PORT}`);
 });

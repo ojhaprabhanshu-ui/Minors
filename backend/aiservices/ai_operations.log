@@ -901,3 +901,70 @@
 2026-12-13 11:11:09,508 - oa.gemini_generator - INFO - [oa_gen_1797140413981] SUCCESS with meta-llama/llama-3.3-70b-instruct on attempt 2
 2026-12-13 11:11:09,509 - oa.gemini_generator - INFO - [oa_gen_1797140413981] Generated 3 questions successfully
 2026-12-13 11:11:09,512 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 11:11:09] "POST /api/oa/start HTTP/1.1" 200 -
+2026-12-13 16:27:59,634 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://10.70.32.229:5001
+2026-12-13 16:27:59,641 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-12-13 16:28:14,612 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://10.70.32.229:5001
+2026-12-13 16:28:14,613 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-12-13 16:29:32,622 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:29:32] "POST /ats HTTP/1.1" 200 -
+2026-12-13 16:31:28,877 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:31:28] "POST /ats HTTP/1.1" 200 -
+2026-12-13 16:32:00,589 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:32:00] "POST /ats HTTP/1.1" 200 -
+2026-12-13 16:33:40,830 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:33:40] "[31m[1mPOST /api/interview/resume-analysis HTTP/1.1[0m" 400 -
+2026-12-13 16:33:50,327 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:33:50] "POST /api/interview/resume-analysis HTTP/1.1" 200 -
+2026-12-13 16:33:55,382 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:33:55] "GET /api/health/ai-services HTTP/1.1" 200 -
+2026-12-13 16:33:55,397 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:33:55] "OPTIONS /api/oa/start HTTP/1.1" 200 -
+2026-12-13 16:33:55,403 - oa.gemini_generator - INFO - [oa_gen_1797159835403] Starting OA question generation
+2026-12-13 16:33:55,403 - oa.gemini_generator - INFO - [oa_gen_1797159835403] API key configured, attempting AI generation with 3 retries per model
+2026-12-13 16:33:55,404 - oa.gemini_generator - INFO - [oa_gen_1797159835403] Attempting model meta-llama/llama-3.3-70b-instruct (attempt 1/3)
+2026-12-13 16:33:58,030 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:33:58] "GET /api/health/ai-services HTTP/1.1" 200 -
+2026-12-13 16:33:58,035 - oa.gemini_generator - INFO - [oa_gen_1797159838035] Starting OA question generation
+2026-12-13 16:33:58,036 - oa.gemini_generator - INFO - [oa_gen_1797159838035] API key configured, attempting AI generation with 3 retries per model
+2026-12-13 16:33:58,036 - oa.gemini_generator - INFO - [oa_gen_1797159838035] Attempting model meta-llama/llama-3.3-70b-instruct (attempt 1/3)
+2026-12-13 16:33:58,283 - oa.gemini_generator - INFO - [oa_gen_1797159835403] SUCCESS with meta-llama/llama-3.3-70b-instruct on attempt 1
+2026-12-13 16:33:58,284 - oa.gemini_generator - INFO - [oa_gen_1797159835403] Generated 3 questions successfully
+2026-12-13 16:33:58,287 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:33:58] "POST /api/oa/start HTTP/1.1" 200 -
+2026-12-13 16:34:09,624 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:09] "POST /api/oa/3fd6a8c2-017b-4f7a-a5e2-a0edf5eff393/start-timer HTTP/1.1" 200 -
+2026-12-13 16:34:10,199 - oa.gemini_generator - INFO - [oa_gen_1797159838035] SUCCESS with meta-llama/llama-3.3-70b-instruct on attempt 1
+2026-12-13 16:34:10,200 - oa.gemini_generator - INFO - [oa_gen_1797159838035] Generated 3 questions successfully
+2026-12-13 16:34:10,203 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:10] "POST /api/oa/start HTTP/1.1" 200 -
+2026-12-13 16:34:20,408 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:20] "POST /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a/start-timer HTTP/1.1" 200 -
+2026-12-13 16:34:32,091 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:32] "OPTIONS /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a/autosave HTTP/1.1" 200 -
+2026-12-13 16:34:32,097 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:32] "POST /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a/autosave HTTP/1.1" 200 -
+2026-12-13 16:34:32,254 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:32] "POST /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a/autosave HTTP/1.1" 200 -
+2026-12-13 16:34:42,671 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:42] "POST /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a/finish HTTP/1.1" 200 -
+2026-12-13 16:34:43,473 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:43] "POST /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a/finish HTTP/1.1" 200 -
+2026-12-13 16:34:52,646 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:52] "GET /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a HTTP/1.1" 200 -
+2026-12-13 16:34:52,650 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:52] "GET /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a HTTP/1.1" 200 -
+2026-12-13 16:34:52,656 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:52] "GET /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a/result HTTP/1.1" 200 -
+2026-12-13 16:34:52,661 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:52] "GET /api/oa/78385813-4d5d-4a88-a354-6684d5d2e69a/result HTTP/1.1" 200 -
+2026-12-13 16:34:58,248 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:58] "OPTIONS /api/technical-interview/start HTTP/1.1" 200 -
+2026-12-13 16:34:58,250 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:34:58] "OPTIONS /api/technical-interview/start HTTP/1.1" 200 -
+2026-12-13 16:35:03,197 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:03] "POST /api/technical-interview/start HTTP/1.1" 200 -
+2026-12-13 16:35:03,574 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:03] "POST /api/technical-interview/start HTTP/1.1" 200 -
+2026-12-13 16:35:06,493 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:06] "GET / HTTP/1.1" 200 -
+2026-12-13 16:35:06,497 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:06] "GET / HTTP/1.1" 200 -
+2026-12-13 16:35:12,771 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:12] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/start-timer HTTP/1.1" 200 -
+2026-12-13 16:35:15,598 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:15] "OPTIONS /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:35:15,604 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:15] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:35:16,226 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:16] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:35:18,183 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:18] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:35:37,098 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:37] "OPTIONS /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/answer HTTP/1.1" 200 -
+2026-12-13 16:35:39,744 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:39] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/answer HTTP/1.1" 200 -
+2026-12-13 16:35:40,752 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:40] "OPTIONS /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/next-question HTTP/1.1" 200 -
+2026-12-13 16:35:46,405 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:35:46] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/next-question HTTP/1.1" 200 -
+2026-12-13 16:36:08,515 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:08] "OPTIONS /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:36:08,519 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:08] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:36:11,506 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:11] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:36:33,581 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:33] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/complete HTTP/1.1" 200 -
+2026-12-13 16:36:38,559 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:38] "OPTIONS /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:36:38,566 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:38] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/integrity HTTP/1.1" 200 -
+2026-12-13 16:36:45,020 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:45] "GET /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/status HTTP/1.1" 200 -
+2026-12-13 16:36:45,024 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:45] "GET /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/status HTTP/1.1" 200 -
+2026-12-13 16:36:45,030 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:45] "GET /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/result HTTP/1.1" 200 -
+2026-12-13 16:36:45,035 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:45] "GET /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/result HTTP/1.1" 200 -
+2026-12-13 16:36:46,311 - werkzeug - INFO - 127.0.0.1 - - [13/Dec/2026 16:36:46] "POST /api/technical-interview/bb2ac53a-ae43-4f64-b5c4-ea4f80fbeae8/complete HTTP/1.1" 200 -

@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import background from "../../resources/images/registration2.png";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { AUTH_API_BASE } from "../../api";
+import { notifyAuthChange } from "../../auth";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -55,7 +57,7 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/auth/login",
+        `${AUTH_API_BASE}/api/auth/login`,
         {
           email: formdata.email,
           password: formdata.password,
@@ -65,6 +67,7 @@ const Login = () => {
         },
       );
       if (response.data.success) {
+        notifyAuthChange();
         setformdata({
           email: "",
           password: "",

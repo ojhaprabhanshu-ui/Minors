@@ -106,15 +106,7 @@ def _start_oa_round(session: Dict[str, Any]) -> Dict[str, Any]:
     profile = _enrich_profile_with_skills(session, session["locked_candidate_profile"])
     resume_text = session["locked_resume_text"] or ""
 
-    # If the profile has no skills (rare), fall back to a small default so the
-    # generator always has something to work with.
-    if not profile.get("skills"):
-        profile = dict(profile)
-        sp = profile.get("skill_profile") or {}
-        fallback = (sp.get("primary") or []) + (sp.get("supporting") or [])
-        if not fallback:
-            fallback = ["Python", "JavaScript", "Data Structures"]
-        profile["skills"] = fallback
+    profile["resume_text"] = resume_text
 
     questions = generate_dsa_questions(profile)
 

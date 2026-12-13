@@ -42,6 +42,7 @@ from oa.scoring_engine import (
     calculate_oa_objective_score,
     generate_gemini_oa_feedback
 )
+from interview_resume import analyze_uploaded_resume, get_resume_analysis
 
 
 # =========================
@@ -49,8 +50,15 @@ from oa.scoring_engine import (
 # =========================
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024 + 128 * 1024
 
-CORS(app)
+default_frontend_origins = "http://localhost:5173,http://localhost:5174,http://localhost:5175"
+CORS(app, origins=[origin.strip() for origin in os.getenv("FRONTEND_ORIGINS", default_frontend_origins).split(",") if origin.strip()])
+
+
+@app.route("/api/interview/resume-analysis", methods=["POST"])
+def interview_resume_analysis():
+    return analyze_uploaded_resume()
 
 
 # =========================
@@ -438,24 +446,12 @@ def ats():
 @app.route("/api/oa/start", methods=["POST"])
 def oa_start():
     try:
-        text = ""
-        if "resume" in request.files:
-            resume = request.files["resume"]
-            if resume.filename.endswith(".pdf"):
-                text = extract_text_from_pdf(resume)
-            elif resume.filename.endswith(".docx"):
-                text = extract_text_from_docx(resume)
-        elif "resume_text" in request.form:
-            text = request.form["resume_text"]
-        elif request.is_json and "resume_text" in request.json:
-            text = request.json["resume_text"]
-
-        if not text or not text.strip():
-            # Fallback default resume profile if text is brief
-            text = "Software engineer candidate with Python, JavaScript, and Java experience."
-
-        # Extract Candidate Technical Profile
-        candidate_profile = extract_resume_info(text)
+        body = request.get_json(silent=True) or {}
+        analysis = get_resume_analysis(body.get("analysis_id"))
+        if not analysis:
+            return jsonify({"status": "error", "message": "Upload and analyze a valid resume before starting an interview."}), 400
+        candidate_profile = analysis["candidate_profile"]
+        candidate_profile["resume_text"] = analysis["resume_text"]
 
         # Generate 3 DSA Questions via AI with retry mechanism
         try:

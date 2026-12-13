@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import logoImage from "./Images/logo.webp";
 import "./css/Navbar.css";
+import { useAuth } from "../auth";
 
 const NAV_CONFIG = [
   {
@@ -13,16 +14,6 @@ const NAV_CONFIG = [
       { label: "Resume Templates", href: "/resume/templates" },
       
       { label: "Check ATS score", href: "/resumeATS" },
-    ],
-  },
-  {
-    type: "dropdown",
-    id: "cv",
-    label: "CV Builder",
-    items: [
-      { label: "CV Builder", href: "/cv/builder" },
-      { label: "CV Templates", href: "/cv/templates" },
-      
     ],
   },
   { type: "link", label: "Blog", href: "/blog" },
@@ -99,6 +90,8 @@ export default function Navbar() {
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, loading: authLoading, logout } = useAuth();
 
   // Close menus when route/pathname changes
   useEffect(() => {
@@ -112,6 +105,12 @@ export default function Navbar() {
 
   const closeMenu = () => setOpenMenu(null);
   const closeMobileMenu = () => setMobileOpen(false);
+  const handleLogout = async () => {
+    const success = await logout();
+    if (!success) return;
+    closeMobileMenu();
+    navigate("/", { replace: true });
+  };
 
   return (
     <header className="navbar-header">
@@ -140,12 +139,10 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar-actions">
-          <Link to="/login" className="nav-login">
-            Sign In
-          </Link>
-          <Link to="/signup" className="cta-button">
-            Get Started
-          </Link>
+          {!authLoading && (user ? <button type="button" className="nav-login" onClick={handleLogout}>Logout</button> : <>
+            <Link to="/login" className="nav-login">Sign In</Link>
+            <Link to="/signup" className="cta-button">Get Started</Link>
+          </>)}
 
           <button
             type="button"
@@ -173,16 +170,6 @@ export default function Navbar() {
             Check ATS Score
           </Link>
 
-          <Link to="/cv/builder" onClick={closeMobileMenu}>
-            CV Builder
-          </Link>
-          <Link to="/cv/templates" onClick={closeMobileMenu}>
-            CV Templates
-          </Link>
-          
-
-          
-
           <Link to="/blog" onClick={closeMobileMenu}>
             Blog
           </Link>
@@ -191,16 +178,10 @@ export default function Navbar() {
           </Link>
 
           <div className="mobile-menu-divider" />
-          <Link to="/login" onClick={closeMobileMenu}>
-            Sign In
-          </Link>
-          <Link
-            to="/signup"
-            className="cta-button cta-button-mobile"
-            onClick={closeMobileMenu}
-          >
-            Get Started
-          </Link>
+          {!authLoading && (user ? <button type="button" className="nav-login" onClick={handleLogout}>Logout</button> : <>
+            <Link to="/login" onClick={closeMobileMenu}>Sign In</Link>
+            <Link to="/signup" className="cta-button cta-button-mobile" onClick={closeMobileMenu}>Get Started</Link>
+          </>)}
         </div>
       )}
     </header>

@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../api";
 import React, { useState, useEffect } from "react";
 
 import OARules from "./OARules";
@@ -46,7 +47,7 @@ export default function OAMainContainer({
     // Check if session ID stored in sessionStorage or create new session
     const existingSessionId = sessionStorage.getItem("vireza_oa_session_id");
     if (existingSessionId) {
-      fetch(`http://localhost:5001/api/oa/${existingSessionId}`)
+      fetch(`${AI_API_BASE}/api/oa/${existingSessionId}`)
         .then((res) => res.json())
         .then((data) => {
           if (data.status === "success" && data.session) {
@@ -70,7 +71,7 @@ export default function OAMainContainer({
 
   const checkAIServicesHealth = async () => {
     try {
-      const response = await fetch('http://localhost:5001/api/health/ai-services');
+      const response = await fetch(`${AI_API_BASE}/api/health/ai-services`);
       const healthData = await response.json();
       
       if (healthData.overall_status !== 'healthy') {
@@ -134,12 +135,11 @@ export default function OAMainContainer({
       }
       
       // Get resume text from sessionStorage if available from ATS analysis
-      const savedResumeText = sessionStorage.getItem("ats_resume_text") || "";
       
-      const res = await fetch("http://localhost:5001/api/oa/start", {
+      const res = await fetch(`${AI_API_BASE}/api/oa/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ resume_text: savedResumeText }),
+        body: JSON.stringify({ analysis_id: sessionStorage.getItem("vireza_resume_analysis_id") }),
       });
 
       const data = await res.json();
@@ -183,7 +183,7 @@ export default function OAMainContainer({
   const handleStartTimerAndAssessment = async () => {
     if (!session?.id) return;
     try {
-      const res = await fetch(`http://localhost:5001/api/oa/${session.id}/start-timer`, {
+      const res = await fetch(`${AI_API_BASE}/api/oa/${session.id}/start-timer`, {
         method: "POST",
       });
       const data = await res.json();
@@ -206,7 +206,7 @@ export default function OAMainContainer({
     const sId = sessionId || session?.id;
     if (!sId) return;
     try {
-      const res = await fetch(`http://localhost:5001/api/oa/${sId}/result`);
+      const res = await fetch(`${AI_API_BASE}/api/oa/${sId}/result`);
       const data = await res.json();
       if (data.status === "success") {
         setResult(data.result);
@@ -221,7 +221,7 @@ export default function OAMainContainer({
     exitFullscreenIfActive();
     if (!session?.id) return;
     try {
-      const res = await fetch(`http://localhost:5001/api/oa/${session.id}/finish`, {
+      const res = await fetch(`${AI_API_BASE}/api/oa/${session.id}/finish`, {
         method: "POST",
       });
       const data = await res.json();

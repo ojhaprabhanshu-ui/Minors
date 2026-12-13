@@ -38,6 +38,7 @@ from full_interview.config import (
     FULL_INTERVIEW_WEIGHTS,
     RECOMMENDATION_THRESHOLDS,
 )
+from interview_resume import get_resume_analysis
 
 
 fi_bp = Blueprint("full_interview", __name__, url_prefix="/api/full-interview")
@@ -70,14 +71,16 @@ def start_full_interview():
     try:
         body = request.get_json() or {}
         candidate_id = body.get("candidate_id") or body.get("candidateId") or "anonymous"
-        candidate_profile = body.get("candidate_profile", {}) or {}
+        analysis = get_resume_analysis(body.get("analysis_id"))
+        if not analysis:
+            return jsonify({"status": "error", "message": "Upload and analyze a valid resume before starting an interview."}), 400
+        candidate_profile = dict(analysis["candidate_profile"])
         # Always inject candidateId + targetRole into the profile for the round to read
         candidate_profile["candidateId"] = candidate_id
         candidate_profile["targetRole"] = body.get("target_role", "Software Engineer")
 
-        resume_text = body.get("resume_text", "") or ""
-        if not resume_text.strip():
-            resume_text = "Software engineer candidate with general programming experience."
+        candidate_profile["resume_analysis"] = analysis["candidate_profile"]
+        resume_text = analysis["resume_text"]
 
         target_role = body.get("target_role", "Software Engineer")
         resume_id = body.get("resume_id")

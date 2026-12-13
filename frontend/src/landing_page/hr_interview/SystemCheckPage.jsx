@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../api";
 import React, { useState, useEffect, useRef } from "react";
 
 const CHECK_ITEMS = [
@@ -121,7 +122,7 @@ export default function SystemCheckPage({ onComplete }) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 5000);
       const start = performance.now();
-      await fetch("http://localhost:5001/", { method: "GET", signal: controller.signal });
+      await fetch(`${AI_API_BASE}/`, { method: "GET", signal: controller.signal });
       const latency = performance.now() - start;
       clearTimeout(timeout);
       const passed = latency < 3000;

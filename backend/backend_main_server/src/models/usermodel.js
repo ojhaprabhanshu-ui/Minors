@@ -24,6 +24,7 @@ const UserSchema = new mongoose.Schema({
     trim: true,
     required: [true, "phone is required"],
   },
+  tokenVersion: { type: Number, default: 0, select: false },
 },
 {
     timestamps: true

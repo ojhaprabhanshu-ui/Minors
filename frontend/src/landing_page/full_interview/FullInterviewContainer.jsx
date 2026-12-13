@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../api";
 import React, { useState, useEffect } from "react";
 import FullInterviewRulesPage from "./FullInterviewRulesPage";
 import FullInterviewSystemCheckPage from "./FullInterviewSystemCheckPage";
@@ -11,11 +12,9 @@ import OAMainContainer from "../OA/OAMainContainer";
 import TechnicalInterviewContainer from "../technical_interview/TechnicalInterviewContainer";
 import HRInterviewContainer from "../hr_interview/HRInterviewContainer";
 const STORAGE_KEY = "vireza_full_session_id";
-const RESUME_TEXT_KEY = "ats_resume_text";
-const SKILLS_KEY = "ats_skills";
 const FULL_ACCENT = "#7c3aed"; // matches the Full Interview purple branding
 
-const API_BASE = "http://localhost:5001";
+const API_BASE = `${AI_API_BASE}`;
 
 const STEPS = {
   LOADING: "loading",
@@ -115,24 +114,13 @@ export default function FullInterviewContainer() {
   const initializeNewSession = async () => {
     setStep(STEPS.LOADING);
     try {
-      const savedResumeText = sessionStorage.getItem(RESUME_TEXT_KEY) || "";
-      let skills = [];
-      try {
-        const atsResult = localStorage.getItem("ats_result");
-        if (atsResult) {
-          const parsed = JSON.parse(atsResult);
-          skills = parsed?.resume_analysis?.skills || [];
-        }
-      } catch {}
-
       const body = {
+        analysis_id: sessionStorage.getItem("vireza_resume_analysis_id"),
         candidate_id: candidateId,
         candidate_profile: {
           candidateId: candidateId,
           targetRole: "Software Engineer",
-          skills: skills.length > 0 ? skills : (sessionStorage.getItem(SKILLS_KEY) ? JSON.parse(sessionStorage.getItem(SKILLS_KEY)) : []),
         },
-        resume_text: savedResumeText || "Software engineer candidate with general programming experience.",
         target_role: "Software Engineer",
       };
 

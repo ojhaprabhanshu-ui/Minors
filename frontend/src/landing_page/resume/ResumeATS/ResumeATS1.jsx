@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../../api";
 import React, { useRef, useState } from "react";
 import ResumeATSResults from "./ResumeATSResults";
 import ats2Img from "../../../resources/images/ats2.png";
@@ -98,7 +99,7 @@ export default function ResumeATS1() {
       formData.append("resume", file);
       formData.append("job_description", jobDescription.trim());
 
-      const response = await fetch("http://localhost:5001/ats", {
+      const response = await fetch(`${AI_API_BASE}/ats`, {
         method: "POST",
         body: formData,
       });
@@ -126,7 +127,7 @@ export default function ResumeATS1() {
     } catch (err) {
       console.error("ATS Connection Error:", err);
       setError(
-        "Could not connect to the ATS backend (http://localhost:5001). Please make sure the Flask backend server is running."
+        "Could not connect to the ATS backend. Please make sure the AI service is running."
       );
     } finally {
       setLoading(false);

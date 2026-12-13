@@ -1,18 +1,21 @@
-import React, { useState, useRef } from 'react';
+import { AI_API_BASE } from "../../api";
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 function AIPage() {
   const navigate = useNavigate();
   const [selectedMode, setSelectedMode] = useState('oa');
   const [file, setFile] = useState(null);
-  const [uploadError, setUploadError] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [analysisId, setAnalysisId] = useState(sessionStorage.getItem("vireza_resume_analysis_id") || "");
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [resumeSummary, setResumeSummary] = useState(null);
   const fileInputRef = useRef(null);
 
   const handleFileChange = async (e) => {
     if (e.target.files && e.target.files[0]) {
       const uploaded = e.target.files[0];
-      setFile(uploaded);
-      setUploadError(false);
+      e.target.value = "";
       await analyzeResume(uploaded);
     }
   };
@@ -21,56 +24,58 @@ function AIPage() {
     e.preventDefault();
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const dropped = e.dataTransfer.files[0];
-      setFile(dropped);
-      setUploadError(false);
       await analyzeResume(dropped);
     }
   };
 
   const analyzeResume = async (resumeFile) => {
+    const ext = resumeFile.name.toLowerCase().split(".").pop();
+    const mimeByExt = { pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+    if (!mimeByExt[ext] || (resumeFile.type && resumeFile.type !== mimeByExt[ext] && resumeFile.type !== "application/octet-stream")) {
+      setFile(null); setAnalysisId(""); sessionStorage.removeItem("vireza_resume_analysis_id"); setUploadError("Invalid file format. Please upload your resume in PDF, DOC, or DOCX format only."); return;
+    }
+    if (!resumeFile.size || resumeFile.size > 5 * 1024 * 1024) {
+      setFile(null); setAnalysisId(""); sessionStorage.removeItem("vireza_resume_analysis_id"); setUploadError(resumeFile.size > 5 * 1024 * 1024 ? "File size exceeds the allowed limit. Please upload a smaller resume." : "Unable to read this document. Please upload a valid, non-corrupted resume."); return;
+    }
+    setFile(null); setAnalysisId(""); setResumeSummary(null); setUploadError(""); setIsAnalyzing(true);
     try {
       const formData = new FormData();
       formData.append("resume", resumeFile);
-      formData.append("job_description", "Software engineering candidate");
-      const res = await fetch("http://localhost:5001/ats", {
+      const res = await fetch(`${AI_API_BASE}/api/interview/resume-analysis`, {
         method: "POST",
         body: formData,
       });
       const data = await res.json();
-      if (res.ok && data.status === "success") {
-        localStorage.setItem("ats_score", data.ats_score);
-        localStorage.setItem("ats_eligible", data.ats_score >= 80 ? "true" : "false");
-        localStorage.setItem("ats_result", JSON.stringify(data));
-        const skillsArr = data.resume_analysis?.skills || [];
-        sessionStorage.setItem("ats_skills", JSON.stringify(skillsArr));
-        sessionStorage.setItem("ats_sections", JSON.stringify(data.resume_analysis?.sections || {}));
-        sessionStorage.setItem("ats_experience_years", String(data.resume_analysis?.experience_years || 0));
+      if (res.ok && data.status === "success" && data.analysis_id) {
+        setFile(resumeFile); setAnalysisId(data.analysis_id); setResumeSummary(data.resume_analysis);
+        sessionStorage.setItem("vireza_resume_analysis_id", data.analysis_id);
+        sessionStorage.setItem("ats_skills", JSON.stringify(data.resume_analysis?.skills || []));
         sessionStorage.setItem("ats_resume_analyzed_at", new Date().toISOString());
+      } else {
+        setUploadError(data.message || "Unable to read this document. Please upload a valid, non-corrupted resume.");
       }
-    } catch (err) {
-      console.error("Resume analysis error (non-blocking):", err);
+    } catch {
+      setUploadError("Could not connect to the resume analysis service. Please try again.");
+    } finally {
+      setIsAnalyzing(false);
     }
   };
 
   const handleStartRound = (modeName) => {
-    if (!file) {
-      setUploadError(true);
+    if (!analysisId || isAnalyzing) {
+      setUploadError("Upload and analyze your resume before starting an interview.");
       fileInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    setUploadError(false);
+    setUploadError("");
 
     if (modeName === 'OA Round' || selectedMode === 'oa') {
-      sessionStorage.setItem("ats_resume_file_name", file.name);
       navigate("/oa");
     } else if (modeName === 'Technical Interview' || selectedMode === 'technical') {
-      sessionStorage.setItem("ats_resume_file_name", file.name);
       navigate("/technical-interview");
     } else if (modeName === 'HR Interview' || selectedMode === 'hr') {
-      sessionStorage.setItem("ats_resume_file_name", file.name);
       navigate("/hr-interview");
     } else if (modeName === 'Full Interview' || selectedMode === 'full') {
-      sessionStorage.setItem("ats_resume_file_name", file.name);
       navigate("/full-interview");
     } else {
       alert(`${modeName} is coming soon! Please complete Round 1: OA Round first.`);
@@ -111,23 +116,24 @@ function AIPage() {
             <div className={`w-16 h-16 rounded-full flex items-center justify-center text-2xl ${
               file ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-600'
             }`}>
-              {file ? '✅' : '☁️'}
+              {analysisId ? '✅' : '☁️'}
             </div>
 
             <div>
               <h4 className="text-2xl font-bold text-slate-800">
-                {file ? 'Resume Uploaded Successfully!' : 'Drop your resume here or choose a file'}
+                {isAnalyzing ? 'Scanning and analyzing your resume…' : analysisId ? 'Resume analyzed successfully' : 'Drop your resume here or choose a file'}
               </h4>
               <p className="text-sm text-slate-500 mt-1">
-                PDF & DOCX only. Max 5MB file size. Required before starting any round.
+                PDF, DOC, or DOCX only. Max 5MB. Resume analysis is required before any round.
               </p>
             </div>
 
             <label className="cursor-pointer bg-emerald-500 hover:bg-emerald-600 text-white font-medium px-6 py-3 rounded-xl shadow-md transition-colors inline-block">
-              {file ? 'Change Resume File' : 'Choose Resume File'}
+              {isAnalyzing ? 'Analyzing…' : analysisId ? 'Change Resume File' : 'Choose Resume File'}
               <input 
                 type="file" 
-                accept=".pdf,.docx" 
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" 
+                disabled={isAnalyzing}
                 onChange={handleFileChange} 
                 className="hidden" 
               />
@@ -138,10 +144,11 @@ function AIPage() {
                 📁 {file.name}
               </p>
             ) : uploadError && (
-              <p className="text-sm font-semibold text-red-600 bg-red-100 px-4 py-1.5 rounded-lg animate-bounce">
-                ⚠️ Please upload your resume before starting an interview!
+              <p role="alert" className="text-sm font-semibold text-red-600 bg-red-100 px-4 py-1.5 rounded-lg">
+                ⚠️ {uploadError}
               </p>
             )}
+            {resumeSummary && <p className="text-sm text-slate-600">Skills found: {resumeSummary.skills?.length ? resumeSummary.skills.join(", ") : "No specific technical skills detected"}</p>}
 
             <p className="text-lg text-slate-500 flex items-center gap-1">
               🔒 Privacy guaranteed
@@ -196,8 +203,9 @@ function AIPage() {
             </div>
             <button 
               onClick={() => handleStartRound('OA Round')}
+              disabled={!analysisId || isAnalyzing}
               className={`w-full mt-6 py-2.5 px-4 font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-2 ${
-                file 
+                analysisId && !isAnalyzing
                   ? 'bg-amber-500 hover:bg-amber-600 text-white cursor-pointer shadow-md' 
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }`}
@@ -241,8 +249,9 @@ function AIPage() {
             </div>
             <button 
               onClick={() => handleStartRound('Technical Interview')}
+              disabled={!analysisId || isAnalyzing}
               className={`w-full mt-6 py-2.5 px-4 font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-2 ${
-                file 
+                analysisId && !isAnalyzing
                   ? 'bg-blue-600 hover:bg-blue-700 text-white cursor-pointer shadow-md' 
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }`}
@@ -287,8 +296,9 @@ function AIPage() {
             </div>
             <button 
               onClick={() => handleStartRound('HR Interview')}
+              disabled={!analysisId || isAnalyzing}
               className={`w-full mt-6 py-2.5 px-4 font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-2 ${
-                file 
+                analysisId && !isAnalyzing
                   ? 'bg-emerald-500 hover:bg-emerald-600 text-white cursor-pointer shadow-md' 
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }`}
@@ -333,8 +343,9 @@ function AIPage() {
             </div>
             <button 
               onClick={() => handleStartRound('Full Interview')}
+              disabled={!analysisId || isAnalyzing}
               className={`w-full mt-6 py-2.5 px-4 font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-2 ${
-                file 
+                analysisId && !isAnalyzing
                   ? 'bg-purple-600 hover:bg-purple-700 text-white cursor-pointer shadow-md' 
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }`}

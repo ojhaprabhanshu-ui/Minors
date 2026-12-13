@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import background from "../../resources/images/registration2.png";
 import axios from "axios";
+import { AUTH_API_BASE } from "../../api";
+import { notifyAuthChange } from "../../auth";
 
 const Signup = () => {
   const [formdata, setFormdata] = useState({
@@ -106,7 +108,7 @@ const Signup = () => {
     setLoading(true);
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/auth/register",
+        `${AUTH_API_BASE}/api/auth/register`,
         {
           fullname: formdata.fullname,
           email: formdata.email,
@@ -119,9 +121,9 @@ const Signup = () => {
         },
       );
 
-      // backend has a typo in key: "succces" — handle both
-      if (response.data.success || response.data.succces) {
-        window.location.href = "/login";
+      if (response.data.success) {
+        notifyAuthChange();
+        window.location.href = "/";
       }
     } catch (error) {
       console.error("API error:", error.response?.data || error.message);

@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../api";
 import React, { useState, useEffect } from "react";
 import HRRulesPage from "./HRRulesPage";
 import HRSystemCheckPage from "./HRSystemCheckPage";
@@ -49,7 +50,7 @@ export default function HRInterviewContainer({
 
     const existingId = sessionStorage.getItem(STORAGE_KEY);
     if (existingId) {
-      fetch(`http://localhost:5001/api/hr-interview/${existingId}/status`)
+      fetch(`${AI_API_BASE}/api/hr-interview/${existingId}/status`)
         .then((res) => res.json())
         .then((data) => {
           if (data.status === "success" && data.session) {
@@ -73,37 +74,16 @@ export default function HRInterviewContainer({
   const initializeNewSession = async () => {
     setStep("loading");
     try {
-      let savedResumeText = sessionStorage.getItem("ats_resume_text") || "";
-      let skills = [];
-
-      try {
-        const atsResult = localStorage.getItem("ats_result");
-        if (atsResult) {
-          const parsed = JSON.parse(atsResult);
-          if (parsed.resume_analysis) {
-            savedResumeText = savedResumeText || parsed.resume_analysis?.parsedText || "";
-            skills = parsed.resume_analysis?.skills || [];
-          }
-        }
-      } catch (e) {
-        console.error("Failed to parse ATS result:", e);
-      }
-
-      if (!savedResumeText) {
-        savedResumeText = "Software engineer candidate with general programming experience.";
-      }
-
       const body = {
-        resume_text: savedResumeText,
+        analysis_id: sessionStorage.getItem("vireza_resume_analysis_id"),
         candidate_profile: {
-          skills: skills.length > 0 ? skills : (sessionStorage.getItem("ats_skills") ? JSON.parse(sessionStorage.getItem("ats_skills")) : []),
           candidateId: candidateId,
         },
         target_role: "Software Engineer",
         candidate_id: candidateId,
       };
 
-      const res = await fetch("http://localhost:5001/api/hr-interview/start", {
+      const res = await fetch(`${AI_API_BASE}/api/hr-interview/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -129,7 +109,7 @@ export default function HRInterviewContainer({
 
   const handleSystemCheckComplete = async () => {
     try {
-      await fetch(`http://localhost:5001/api/hr-interview/${sessionId}/start-timer`, {
+      await fetch(`${AI_API_BASE}/api/hr-interview/${sessionId}/start-timer`, {
         method: "POST",
       });
     } catch (err) {
@@ -140,7 +120,7 @@ export default function HRInterviewContainer({
 
   const fetchReport = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5001/api/hr-interview/${id}/result`);
+      const res = await fetch(`${AI_API_BASE}/api/hr-interview/${id}/result`);
       const data = await res.json();
       if (data.status === "success") {
         setReport(data.report);
@@ -153,7 +133,7 @@ export default function HRInterviewContainer({
 
   const handleInterviewComplete = async () => {
     try {
-      const res = await fetch(`http://localhost:5001/api/hr-interview/${sessionId}/complete`, {
+      const res = await fetch(`${AI_API_BASE}/api/hr-interview/${sessionId}/complete`, {
         method: "POST",
       });
       const data = await res.json();

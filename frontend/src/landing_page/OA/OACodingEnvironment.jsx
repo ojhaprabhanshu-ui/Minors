@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../api";
 import React, { useState, useEffect, useRef } from "react";
 import Editor from "@monaco-editor/react";
 import { isFullscreenActive } from "./fullscreenUtils";
@@ -23,7 +24,7 @@ export default function OACodingEnvironment({ session, onFinishOA }) {
   const [isScreenSharing, setIsScreenSharing] = useState(true);
   const [warningAlert, setWarningAlert] = useState("");
 
-  // Server-controlled Timer calculation
+  
   const [timeRemaining, setTimeRemaining] = useState(() => {
     if (session?.endsAt) {
       const now = Date.now() / 1000;
@@ -48,7 +49,7 @@ export default function OACodingEnvironment({ session, onFinishOA }) {
     setCodeMap(updated);
 
     // Debounced autosave to backend
-    fetch(`http://localhost:5001/api/oa/${session.id}/autosave`, {
+    fetch(`${AI_API_BASE}/api/oa/${session.id}/autosave`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ questionId: qId, language: selectedLang, code: newCode }),
@@ -73,7 +74,7 @@ export default function OACodingEnvironment({ session, onFinishOA }) {
 
   const handleAutoFinish = async () => {
     try {
-      await fetch(`http://localhost:5001/api/oa/${session.id}/finish`, { method: "POST" });
+      await fetch(`${AI_API_BASE}/api/oa/${session.id}/finish`, { method: "POST" });
       onFinishOA();
     } catch (e) {
       console.error(e);
@@ -85,7 +86,7 @@ export default function OACodingEnvironment({ session, onFinishOA }) {
   useEffect(() => {
     const logIntegrity = (type, details) => {
       const timestamp = new Date().toLocaleTimeString();
-      fetch(`http://localhost:5001/api/oa/${session.id}/integrity`, {
+      fetch(`${AI_API_BASE}/api/oa/${session.id}/integrity`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type, timestamp, details }),
@@ -132,7 +133,7 @@ export default function OACodingEnvironment({ session, onFinishOA }) {
     setConsoleOutput({ type: "loading", message: "Compiling and running public test cases..." });
 
     try {
-      const res = await fetch(`http://localhost:5001/api/oa/${session.id}/run`, {
+      const res = await fetch(`${AI_API_BASE}/api/oa/${session.id}/run`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -161,7 +162,7 @@ export default function OACodingEnvironment({ session, onFinishOA }) {
     setConsoleOutput({ type: "loading", message: "Evaluating solution against Public and Hidden test cases..." });
 
     try {
-      const res = await fetch(`http://localhost:5001/api/oa/${session.id}/submit`, {
+      const res = await fetch(`${AI_API_BASE}/api/oa/${session.id}/submit`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -196,9 +197,7 @@ export default function OACodingEnvironment({ session, onFinishOA }) {
       className="d-flex flex-column vh-100 bg-dark text-light overflow-hidden"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      {/* ========================================================= */}
-      {/* TOP NAVIGATION & PROCTORING BAR */}
-      {/* ========================================================= */}
+      
       <header
         className="d-flex align-items-center justify-content-between px-3 py-2 border-bottom border-secondary"
         style={{ backgroundColor: "#1e1e2e", height: "60px" }}

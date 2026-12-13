@@ -189,10 +189,6 @@ def extract_skill_profile(
         meta = SKILL_TAXONOMY.get(c, {})
         combined[c] = combined.get(c, 0) + (count * 0.5) + float(meta.get("weight", 0.5))
 
-    if not combined:
-        # Last-resort default to keep the round generators from failing
-        combined = {k: SKILL_TAXONOMY[k]["weight"] for k in ("python", "data structures", "algorithms", "system design") if k in SKILL_TAXONOMY}
-
     sorted_skills = sorted(combined.items(), key=lambda kv: -kv[1])
 
     primary = [s for s, _ in sorted_skills[:3]]

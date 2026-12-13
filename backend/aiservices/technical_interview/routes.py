@@ -17,6 +17,7 @@ from technical_interview.session_store import (
 )
 from technical_interview.ai_interviewer import generate_first_question, evaluate_answer
 from technical_interview.report_generator import generate_final_report
+from interview_resume import get_resume_analysis
 
 load_dotenv()
 
@@ -31,12 +32,14 @@ def start_interview():
         candidate_id = body.get("candidate_id", "anonymous")
         resume_id = body.get("resume_id")
         target_role = body.get("target_role", "Software Engineer")
-        resume_text = body.get("resume_text", "")
-        candidate_profile = body.get("candidate_profile", {})
+        analysis = get_resume_analysis(body.get("analysis_id"))
+        if not analysis:
+            return jsonify({"status": "error", "message": "Upload and analyze a valid resume before starting an interview."}), 400
+        resume_text = analysis["resume_text"]
+        candidate_profile = dict(analysis["candidate_profile"])
+        candidate_profile["resume_analysis"] = analysis["candidate_profile"]
 
         candidate_profile["targetRole"] = target_role
-        if not resume_text:
-            resume_text = "Software engineer candidate with general programming experience."
 
         existing_attempts = get_attempts(candidate_id)
         attempt_number = len(existing_attempts) + 1

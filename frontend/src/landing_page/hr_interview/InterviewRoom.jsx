@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../api";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { exitFullscreen } from "../OA/fullscreenUtils";
 
@@ -42,7 +43,7 @@ export default function InterviewRoom({ session, sessionId, onComplete }) {
   const isSpeakingRef = useRef(false);
   const fetchNextQuestionRef = useRef(null);
 
-  const API_BASE = "http://localhost:5001";
+  const API_BASE = `${AI_API_BASE}`;
 
   const cleanupMedia = useCallback(() => {
     if (streamRef.current) {

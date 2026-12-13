@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../api";
 import React, { useState, useEffect } from "react";
 import { saveCachedPermissions } from "./permissionsCache";
 
@@ -97,7 +98,7 @@ export default function FullInterviewSystemCheckPage({ onComplete, candidateId, 
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 5000);
       const start = performance.now();
-      await fetch("http://localhost:5001/", { method: "GET", signal: controller.signal });
+      await fetch(`${AI_API_BASE}/`, { method: "GET", signal: controller.signal });
       const latency = performance.now() - start;
       clearTimeout(timeout);
       const passed = latency < 3000;

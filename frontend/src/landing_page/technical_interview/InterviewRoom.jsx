@@ -1,3 +1,4 @@
+import { AI_API_BASE } from "../../api";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { exitFullscreen } from "../OA/fullscreenUtils";
 
@@ -67,7 +68,7 @@ export default function InterviewRoom({ session, sessionId, onComplete, onEndInt
   const restartTimeoutRef = useRef(null);
   const recognitionStartedAtRef = useRef(null);
 
-  const API_BASE = "http://localhost:5001";
+  const API_BASE = `${AI_API_BASE}`;
   const MAX_QUESTIONS = 7;
 
   // Initialize the interview exactly once when the session becomes available.

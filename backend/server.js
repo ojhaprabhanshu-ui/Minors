@@ -10,6 +10,13 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://vireza-gamma.vercel.app/"
+    ],
+    credentials: true
+}));
 
 app.post('/api/generate-oa', async (req, res) => {
   const { candidateProfile } = req.body;

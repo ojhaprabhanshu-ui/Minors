@@ -117,7 +117,8 @@ const Signup = () => {
         },
         {
           withCredentials: true,
-          timeout: 10000, // 10 second timeout
+          // Render may need time to wake a free instance before handling the first request.
+          timeout: 60000,
         },
       );
 
@@ -129,7 +130,9 @@ const Signup = () => {
       console.error("API error:", error.response?.data || error.message);
       setApiError(
         error.response?.data?.message ||
-          "Failed to register. Please try again.",
+          (error.code === "ECONNABORTED"
+            ? "The server is taking longer than expected to respond. Please try again in a moment."
+            : "Could not reach the registration service. Please try again in a moment."),
       );
     } finally {
       setLoading(false);
